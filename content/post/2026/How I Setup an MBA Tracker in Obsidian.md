@@ -6,7 +6,7 @@ tags:
   - obsidian
   - mba
 added date: 2026-08-25, 5:53:50 pm
-modified date: 2026-11-17, 2:32:37 pm
+modified date: 2026-12-02, 3:47:19 pm
 date: 2026-11-02T19:34:00
 layout: post
 summary:

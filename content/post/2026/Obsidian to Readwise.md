@@ -7,7 +7,7 @@ tags:
   - CommonPlace_Book
   - tech
 added date: 2026-09-01, 12:59:50 pm
-modified date: 2026-09-01, 3:32:27 pm
+modified date: 2026-12-02, 3:47:21 pm
 date: 2026-09-01T00:00:00Z
 layout: post
 summary: I've thrown together a quick python script that seeks to identify all quotes in an Obsidian folder and sync them to Readwise.
