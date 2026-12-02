@@ -9,7 +9,7 @@ tags:
   - remarkable-tablet
   - ebook
 added date: 2026-08-25, 5:53:50 pm
-modified date: 2026-12-02, 3:48:19 pm
+modified date: 2026-12-02, 3:55:37 pm
 date: 2026-12-02T00:00:00
 layout: post
 summary: |-
@@ -21,6 +21,8 @@ summary: |-
 As a long-time user of e-ink devices, I've found there are a number of issues with the current ecosystem. I've been fighting with them for a long time, waiting for the technology and design to catch up to where it should be.
 
 Many of the issues I see are rooted in software, or in an effort to monetize subscriptions. Across companies, subscriptions focus on features that should arguably be enabled by default. Instead, companies should turn toward offering connectivity and positioning themselves as a platform. What I mean is this: instead of charging customers for minor features piecemeal, there's more future in charging enterprise-level customers for access to the system. Libro.fm, for example, has announced an audiobook/ebook companion system. If Kobo played its cards right, it could have become the de facto retailer powering ebook sales for companies like Libro.fm.
+
+![[Blog/static/images/posts/boy-reading-adventure-story-1923-norman-rockwell-1537649857.jpg|Boy Reading Adventure Story, Norman Rockwell (1923)]]
 
 The ebook space is something I'm still reading into, but my overall understanding is that a major force holding back digital reading is the fear of piracy. It's ironic, then, that the resulting friction and difficulty of using these locked-down digital systems has pushed me _toward_ physical books rather than away from them.
 
