@@ -2,8 +2,9 @@
        The title carries a "cover" link whose ::after fills the whole card
        (see .catalogue-cover in head.html), keeping click-anywhere-to-post;
        tags sit above that cover link and stay independently clickable. */ -}}
-<div class="catalogue-item">
-    <div>
+{{- $thumb := partial "summary-thumb.html" . }}
+<div class="catalogue-item{{ with $thumb }} has-thumb{{ end }}">
+    <div class="catalogue-body">
         <time datetime="{{ .PublishDate }}" class="catalogue-time">{{ i18n "publishdate" . }}</time>
         <h2 class="catalogue-title"><a href="{{ .Permalink }}" class="catalogue-cover">{{ .Title }}</a></h2>
         <div class="catalogue-line"></div>
@@ -18,4 +19,7 @@
         </div>
         {{- end }}
     </div>
+    {{- with $thumb }}
+    <img class="catalogue-thumb" src="{{ . }}" alt="" loading="lazy" aria-hidden="true">
+    {{- end }}
 </div>

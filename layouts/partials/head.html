@@ -196,6 +196,24 @@ figcaption {
 <style>
 /* Card is positioned so the title's cover link can stretch over it. */
 .catalogue-item { position: relative; }
+/* Listing thumbnail: first image of the post (layouts/partials/summary-thumb.html) */
+.catalogue-item.has-thumb { display: flex; align-items: center; gap: 1.5rem; }
+.catalogue-item.has-thumb .catalogue-body { flex: 1; min-width: 0; }
+.catalogue-thumb {
+  flex: none;
+  width: 7rem;
+  height: 7rem;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--grey-2);
+  opacity: .9;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.catalogue-item:hover .catalogue-thumb { opacity: 1; transform: scale(1.03); }
+@media (max-width: 600px) {
+  .catalogue-item.has-thumb { gap: 1rem; }
+  .catalogue-thumb { width: 4.5rem; height: 4.5rem; }
+}
 .catalogue-cover { color: inherit; text-decoration: none; }
 .catalogue-cover::after {
   content: "";

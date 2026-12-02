@@ -1,0 +1,32 @@
+{{- /* Returns the URL of a post's listing thumbnail, or "" for none.
+       Order: front matter `thumbnail` (set `thumbnail: false` to hide),
+       then `cover` (books), then the first <img> in the rendered post.
+       Local images are only used if the file exists, so broken or
+       relative paths in old posts just mean "no thumbnail". */ -}}
+{{- $page := . -}}
+{{- $src := "" -}}
+{{- if isset $page.Params "thumbnail" -}}
+  {{- $src = $page.Params.thumbnail | default "" -}}
+{{- else if $page.Params.cover -}}
+  {{- $src = $page.Params.cover -}}
+{{- else -}}
+  {{- with index (findRESubmatch `<img[^>]*?\ssrc="([^"]+)"` $page.Content 1) 0 -}}
+    {{- $src = index . 1 | htmlUnescape -}}
+  {{- end -}}
+{{- end -}}
+{{- $out := "" -}}
+{{- if $src -}}
+  {{- if or (hasPrefix $src "http://") (hasPrefix $src "https://") -}}
+    {{- $out = $src -}}
+  {{- else -}}
+    {{- $p := strings.TrimPrefix "content/" $src -}}
+    {{- if not (hasPrefix $p "/") }}{{ $p = printf "/%s" $p }}{{ end -}}
+    {{- $file := replace $p "%20" " " -}}
+    {{- if fileExists (path.Join "static" $file) -}}
+      {{- $out = $p -}}
+    {{- else -}}
+      {{- with $page.Resources.GetMatch (path.Base $file) }}{{ $out = .RelPermalink }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

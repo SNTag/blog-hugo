@@ -101,6 +101,17 @@ Standalone images are styled by `layouts/_default/_markup/render-image.html`
 (a lightbox figure via glightbox). It also normalizes leading slashes and
 `content/` prefixes.
 
+## Listing Thumbnails
+
+Cards in the post listings (`layouts/summary.html`: home, tags, TagOS, MBA
+Recruiting) show a small thumbnail on the right. The image comes from
+`layouts/partials/summary-thumb.html`, which tries these in order: front-matter
+`thumbnail:` (a URL or path; `thumbnail: false` hides it), then `cover:`
+(books), then the first `<img>` in the rendered post. A local image that
+doesn't exist under `static/` (or as a page resource) is skipped, so the card
+just has no thumbnail. Styles are in `layouts/partials/head.html`
+(`.catalogue-thumb`).
+
 ## Structure
 
 - `content/` — sections: `post/`, `books/`, `about/`, `TagOS/`,
