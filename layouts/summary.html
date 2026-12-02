@@ -4,6 +4,9 @@
        tags sit above that cover link and stay independently clickable. */ -}}
 {{- $thumb := partial "summary-thumb.html" . }}
 <div class="catalogue-item{{ with $thumb }} has-thumb{{ end }}">
+    {{- with $thumb }}
+    <img class="catalogue-thumb" src="{{ . }}" alt="" loading="lazy" aria-hidden="true">
+    {{- end }}
     <div class="catalogue-body">
         <time datetime="{{ .PublishDate }}" class="catalogue-time">{{ i18n "publishdate" . }}</time>
         <h2 class="catalogue-title"><a href="{{ .Permalink }}" class="catalogue-cover">{{ .Title }}</a></h2>
@@ -19,7 +22,4 @@
         </div>
         {{- end }}
     </div>
-    {{- with $thumb }}
-    <img class="catalogue-thumb" src="{{ . }}" alt="" loading="lazy" aria-hidden="true">
-    {{- end }}
 </div>
