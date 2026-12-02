@@ -104,7 +104,7 @@ Standalone images are styled by `layouts/_default/_markup/render-image.html`
 ## Listing Thumbnails
 
 Cards in the post listings (`layouts/summary.html`: home, tags, TagOS, MBA
-Recruiting) show a small thumbnail under the title, left of the summary and tags. The image comes from
+Recruiting) show a small thumbnail under the title, left of the summary, with the tags below both. The image comes from
 `layouts/partials/summary-thumb.html`, which tries these in order: front-matter
 `thumbnail:` (a URL or path; `thumbnail: false` hides it), then `cover:`
 (books), then the first `<img>` in the rendered post. A local image that

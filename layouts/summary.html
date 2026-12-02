@@ -3,7 +3,7 @@
        (see .catalogue-cover in head.html), keeping click-anywhere-to-post;
        tags sit above that cover link and stay independently clickable.
        The thumbnail (partials/summary-thumb.html) sits under the title,
-       to the left of the summary and tags. */ -}}
+       to the left of the summary; tags sit below both. */ -}}
 {{- $thumb := partial "summary-thumb.html" . }}
 <div class="catalogue-item{{ with $thumb }} has-thumb{{ end }}">
     <div>
@@ -20,12 +20,13 @@
                     {{ if isset .Params "summary" }}{{ .Params.Summary | markdownify }}{{ else }}{{ .Summary }}{{ end }}
                 </p>
 
-                {{- with .Params.tags }}
-                <div class="catalogue-tags">
-                    {{- range . }}<a href="{{ (printf "/tags/%s/" (. | urlize)) | relLangURL }}" class="catalogue-tag">{{ . }}</a>{{ end }}
-                </div>
-                {{- end }}
             </div>
         </div>
+
+        {{- with .Params.tags }}
+        <div class="catalogue-tags">
+            {{- range . }}<a href="{{ (printf "/tags/%s/" (. | urlize)) | relLangURL }}" class="catalogue-tag">{{ . }}</a>{{ end }}
+        </div>
+        {{- end }}
     </div>
 </div>
